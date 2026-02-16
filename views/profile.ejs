@@ -1,0 +1,99 @@
+<!--מרח סח 214295677-->
+<!--נגם שלאעטה 325219012-->
+<!--עלי סבע 323087171-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= id %></title>
+  <link rel="stylesheet" href="/profile.css" />
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- TOP: banner + profile image -->
+    <div class="top">
+      <div class="banner" style="background-image:url('/<%= id %>/banner.png');">
+        <div class="profile-pic-wrap">
+          <img class="profile-pic" src="/<%= id %>/profile.png" alt="profile">
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- Title -->
+      <h1 class="name"><%= id %></h1>
+
+      <!-- animals (from DB) -->
+      <section class="animals-box">
+        <h2 class="box-title">animals</h2>
+        <p><%= animal?.description ?? "" %></p>
+      </section>
+
+      <!-- grid: traits + image1 -->
+      <div class="grid">
+        <section class="traits-box">
+          <h2 class="box-title">animal_traits</h2>
+
+          <% if (!traits || traits.length === 0) { %>
+            <p>No traits found.</p>
+          <% } else { %>
+            <div class="traits-list">
+              <% traits.forEach(function(t){ %>
+                <div class="trait">
+                  <div><%= t.trait_name ?? t.name ?? t.key ?? "trait" %></div>
+                  <div><%= t.trait_value ?? t.value ?? t.val ?? "" %></div>
+                </div>
+              <% }) %>
+            </div>
+          <% } %>
+        </section>
+
+        <section class="image-box">
+          <img class="big-image" src="/<%= id %>/image1.png" alt="image1">
+        </section>
+      </div>
+
+      <!-- endorsement row: image2 + reviews -->
+      <div class="endorsement">
+        <section class="image-box">
+          <img class="big-image" src="/<%= id %>/image2.png" alt="image2">
+        </section>
+
+        <section class="reviews-box">
+          <h2 class="box-title">reviews</h2>
+
+          <% if (!reviews || reviews.length === 0) { %>
+            <p>No reviews found.</p>
+          <% } else { %>
+            <div class="reviews-list">
+              <% reviews.forEach(function(r){ %>
+                <div class="review">
+                  <p class="review-text"><%= r.review_text ?? r.text ?? r.review ?? "" %></p>
+                  <p class="review-by"><%= r.reviewer_name ?? r.name ?? r.by ?? "" %></p>
+                </div>
+              <% }) %>
+            </div>
+          <% } %>
+        </section>
+      </div>
+
+      <!-- Squad -->
+      <div class="squad">
+        <h2 class="squad-title">Squad Debugging Whole the Meet</h2>
+        <div class="squad-row">
+          <% otherProfiles.forEach(function(p){ %>
+            <a class="squad-card" href="/profile?id=<%= p %>">
+              <img class="squad-img" src="/<%= p %>/profile.png" alt="<%= p %>">
+            </a>
+          <% }) %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
